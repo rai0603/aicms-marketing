@@ -363,6 +363,12 @@
   .ex a.go { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--brand); text-decoration: none; }
   .ex a.go:hover { text-decoration: underline; }
   .ex .note { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+  .samples-head { margin-top: 48px; }
+  .samples-head h3 { font-size: 22px; color: var(--ink-0); margin-bottom: 6px; }
+  .samples-head p { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; max-width: 700px; }
+  .samples { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .samples { grid-template-columns: repeat(3, 1fr); } }
+  .samples .ex img { aspect-ratio: 16 / 10; }
   .refs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .refs span { font-size: 14px; color: var(--ink-2); margin-right: 4px; }
 
@@ -697,6 +703,39 @@
         <h3>教練用手機看班表、認領空缺</h3>
         <p>訂單進來自動排進班表，負責人可以加團、分派人手，教練手機上就能看。</p>
         <span class="note">後台畫面，需要登入才看得到</span>
+      </div>
+    </article>
+  </div>
+  <div class="samples-head">
+    <h3>各行業範例網站：點進去，直接試 AI 客服下單</h3>
+    <p>下面三個是我們做的範例網站，店家是虛構的。打開右下角的 AI 客服，問空房、空位或名額，確認後就能下單，畫面會直接顯示匯款資訊（範例網站的訂單不會成立）。</p>
+  </div>
+  <div class="samples">
+    <article class="ex">
+      <figure><img src="screenshots/sample-minsu.webp" alt="範例民宿網站首頁「雲海小屋」" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <span class="tag">民宿・旅宿</span>
+        <h3>雲海小屋</h3>
+        <p>房型介紹、每晚剩幾間，AI 客服直接查空房、訂房。</p>
+        <a class="go" href="https://minsu-demo.ai-cms.cc/?utm_source=web-service" target="_blank" rel="noopener">打開民宿範例 →</a>
+      </div>
+    </article>
+    <article class="ex">
+      <figure><img src="screenshots/sample-cafe.webp" alt="範例餐廳網站首頁「日光咖啡食堂」" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <span class="tag">餐廳・咖啡</span>
+        <h3>日光咖啡食堂</h3>
+        <p>菜單、每個時段剩幾位，AI 客服直接訂位、收訂金。</p>
+        <a class="go" href="https://cafe-demo.ai-cms.cc/?utm_source=web-service" target="_blank" rel="noopener">打開餐廳範例 →</a>
+      </div>
+    </article>
+    <article class="ex">
+      <figure><img src="screenshots/sample-yoga.webp" alt="範例課程教室網站首頁「呼吸瑜珈教室」" width="800" height="500" loading="lazy"></figure>
+      <div class="body">
+        <span class="tag">課程・工作室</span>
+        <h3>呼吸瑜珈教室</h3>
+        <p>課表、每堂剩幾個名額，AI 客服直接報名。</p>
+        <a class="go" href="https://yoga-demo.ai-cms.cc/?utm_source=web-service" target="_blank" rel="noopener">打開課程範例 →</a>
       </div>
     </article>
   </div>
