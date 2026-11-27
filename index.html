@@ -141,6 +141,23 @@
     border-radius: 999px; font-size: 12.5px; color: var(--ink-2); font-weight: 500;
   }
 
+  /* 水行者AI網站服務入口 */
+  .promo-strip {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 28px; padding: 18px 22px; border-radius: 14px;
+    background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
+    border: 1px solid #c7d2fe; text-decoration: none; color: var(--ink-1);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .promo-strip:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .promo-strip .tag {
+    padding: 4px 10px; border-radius: 999px; background: var(--brand); color: #fff;
+    font-size: 12px; font-weight: 700; letter-spacing: .03em; flex: none;
+  }
+  .promo-strip .txt { flex: 1 1 260px; font-size: 15px; line-height: 1.6; }
+  .promo-strip .txt b { color: var(--ink-0); }
+  .promo-strip .go { color: var(--brand); font-weight: 700; font-size: 14px; flex: none; }
+
   /* Pain section — 4 痛點 */
   .pain-section { padding: 80px 0; }
   .pain-section h2 small { color: #dc2626; }
@@ -204,6 +221,7 @@
   <div class="links">
     <a href="#pain">痛點</a>
     <a href="#features">功能</a>
+    <a href="./web-service.html">AI 代管網站方案</a>
     <a href="./solution.html">方案</a>
     <a href="./about.html">關於</a>
   </div>
@@ -232,6 +250,11 @@
     <span class="pill">PWA 行動體驗</span>
     <span class="pill">MCP Gateway 對接 LLM</span>
   </div>
+  <a class="promo-strip" href="./web-service.html">
+    <span class="tag">AI 代管網站</span>
+    <span class="txt"><b>水行者AI網站服務</b>：網站轉移＋主機＋子網域＋SEO／GEO＋AI 客服，NT$6,666／年起，每月限額 10 家。</span>
+    <span class="go">看方案 →</span>
+  </a>
 </section>
 
 <section id="pain" class="pain-section">
