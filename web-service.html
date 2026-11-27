@@ -113,6 +113,11 @@
       "@type": "Question",
       "name": "為什麼每月只接 10 家？",
       "acceptedAnswer": { "@type": "Answer", "text": "每一家的網站轉移都是專人處理，所以每月只接 10 家。本月還剩幾個名額，會顯示在這一頁。" }
+    },
+    {
+      "@type": "Question",
+      "name": "預約名額要付錢嗎？",
+      "acceptedAnswer": { "@type": "Answer", "text": "填表預約不用付費，確認合作後才開始計費並佔用當月名額。" }
     }
   ]
 }
@@ -202,6 +207,10 @@
   .btn-line { background: var(--line-green); color: #fff; box-shadow: 0 6px 18px rgba(4,125,59,.22); }
   .btn-line:hover { transform: translateY(-1px); background: #03692f; }
   .btn-line svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary { background: var(--ink-0); color: #fff; box-shadow: 0 6px 18px rgba(11,16,32,.18); }
+  .btn-primary:hover { background: var(--brand); transform: translateY(-1px); }
+  .btn-line.ghost { background: #fff; color: var(--line-green); border-color: #9bd9b5; box-shadow: none; }
+  .btn-line.ghost:hover { background: #f0fdf4; }
   .btn-line[aria-disabled="true"] {
     background: #eef0f5; color: var(--ink-2); border-color: var(--line);
     box-shadow: none; cursor: not-allowed; transform: none;
@@ -209,7 +218,8 @@
   .btn-ghost { background: #fff; color: var(--ink-1); border-color: var(--line); }
   .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
   nav.top .btn { padding: 8px 14px; min-height: 38px; font-size: 13.5px; border-radius: 9px; box-shadow: none; }
-  .line-note { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+  .line-note { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .flow-note { font-size: 14px; color: var(--ink-2); margin-top: 14px; line-height: 1.7; max-width: 620px; }
   .line-note[hidden] { display: none; }
 
   /* ── Slots badge ── */
@@ -313,7 +323,8 @@
   .plan .breakdown { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
   .plan .breakdown b { color: var(--ink-1); }
   .plan .check-list { margin: 20px 0 24px; }
-  .plan .btn { margin-top: auto; width: 100%; }
+  .plan .actions { margin-top: auto; display: grid; gap: 10px; }
+  .plan .btn { width: 100%; }
   .plan .check-list li.hl { margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: var(--brand-soft); color: var(--ink-0); }
   .plan-note { margin-top: 18px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
 
@@ -364,6 +375,9 @@
   .final h2 { margin-bottom: 10px; }
   .final p { color: var(--ink-2); font-size: 16.5px; margin-bottom: 20px; }
   .final .row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .final .cta-pair { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .final .flow-note { margin: 0 auto; }
+  @media (max-width: 480px) { .final .cta-pair { width: 100%; } .final .cta-pair .btn { flex: 1 1 100%; } }
 
   footer { border-top: 1px solid var(--line); padding: 32px 24px; text-align: center; color: var(--ink-2); font-size: 13px; }
   footer a { color: var(--ink-2); text-decoration: none; }
@@ -379,7 +393,7 @@
     <a href="#faq">常見問題</a>
     <a href="./">AICMS 平台</a>
   </div>
-  <a class="btn btn-line" data-line href="#contact" data-short="1">LINE 詢問</a>
+  <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service">預約名額</a>
 </nav>
 
 <main>
@@ -398,9 +412,10 @@
       <span class="slots" data-slots><span class="dot" aria-hidden="true"></span><span data-slots-text>每月限額 10 家</span></span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-line" data-line href="#contact">加 LINE 詢問</a>
-      <a class="btn btn-ghost" href="#plans">看方案價格</a>
+      <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service">預約本月名額</a>
+      <a class="btn btn-line ghost" data-line href="#contact">先用 LINE 問問題</a>
     </div>
+    <p class="flow-note">流程：填表（現有網址、聯絡人、需要的服務）→ 我們看過網站後用 LINE 或電話聯絡你 → 確認後才佔用名額。</p>
     <p class="line-note" data-line-note hidden></p>
   </div>
 
@@ -577,7 +592,10 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>排班系統</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>專屬後台（AI 寫作助手、一鍵重排版）</li>
       </ul>
-      <a class="btn btn-line" data-line href="#contact">LINE 詢問方案一</a>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service&amp;plan=1">預約方案一</a>
+        <a class="btn btn-line ghost" data-line href="#contact">先用 LINE 問問題</a>
+      </div>
     </div>
 
     <div class="plan plus">
@@ -594,10 +612,13 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>專屬後台（AI 寫作助手、一鍵重排版）</li>
         <li class="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>專人技術支援，每月 4 次</b></span></li>
       </ul>
-      <a class="btn btn-line" data-line href="#contact">LINE 詢問方案二</a>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service&amp;plan=2">預約方案二</a>
+        <a class="btn btn-line ghost" data-line href="#contact">先用 LINE 問問題</a>
+      </div>
     </div>
   </div>
-  <p class="plan-note">以上價格未稅，開立統一發票另加 5% 營業稅。兩個方案的平台功能相同，差別只在是否加購專人技術支援。</p>
+  <p class="plan-note">以上價格未稅，開立統一發票另加 5% 營業稅。兩個方案的平台功能相同，差別只在是否加購專人技術支援。填表預約不用付費，確認合作後才開始計費並佔用當月名額。</p>
 </section>
 
 <!-- ============ QUOTA ============ -->
@@ -609,7 +630,7 @@
     </div>
     <div class="right">
       <span class="slots" data-slots><span class="dot" aria-hidden="true"></span><span data-slots-text>每月限額 10 家</span></span>
-      <a class="btn btn-line" data-line href="#contact">加 LINE 問名額</a>
+      <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service">預約本月名額</a>
     </div>
   </div>
 </section>
@@ -617,12 +638,12 @@
 <!-- ============ STEPS ============ -->
 <section id="steps">
   <h2><small>怎麼開始</small>四個步驟</h2>
-  <p class="sub">不用準備技術資料，給我們網站網址就好。</p>
+  <p class="sub">不用準備技術資料，填表留下網站網址就好。</p>
   <ol class="steps">
-    <li><b>加 LINE 詢問</b><span>告訴我們你的網站網址和需求。</span></li>
-    <li><b>確認方案與名額</b><span>選方案一或方案二，每月限額 10 家。</span></li>
-    <li><b>我們轉移網站</b><span>搬內容、開主機與子網域、接上 AI 客服與預約。</span></li>
-    <li><b>你在後台更新</b><span>之後的內容自己改；方案二另有專人支援。</span></li>
+    <li><b>填表預約名額</b><span>留下現有網址、聯絡人和需要的服務。</span></li>
+    <li><b>我們聯絡你</b><span>看過你的網站後，用 LINE 或電話聯絡你。</span></li>
+    <li><b>確認方案</b><span>確認合作後才開始計費，並佔用當月名額。</span></li>
+    <li><b>轉移上線</b><span>搬內容、開主機與子網域；之後內容你在後台自己改。</span></li>
   </ol>
 </section>
 
@@ -647,7 +668,7 @@
 
 <!-- ============ FAQ ============ -->
 <section id="faq">
-  <h2><small>常見問題</small>詢問前先看這 8 題</h2>
+  <h2><small>常見問題</small>詢問前先看這 9 題</h2>
   <div class="faq" style="margin-top: 24px;">
     <details>
       <summary>之後每年要付多少？</summary>
@@ -681,6 +702,10 @@
       <summary>為什麼每月只接 10 家？</summary>
       <div class="a">每一家的網站轉移都是專人處理，所以每月只接 10 家。本月還剩幾個名額，會顯示在這一頁。</div>
     </details>
+    <details>
+      <summary>預約名額要付錢嗎？</summary>
+      <div class="a">填表預約不用付費，確認合作後才開始計費並佔用當月名額。</div>
+    </details>
   </div>
 </section>
 
@@ -688,10 +713,14 @@
 <section id="contact" class="final">
   <div class="box">
     <h2>把網站交給我們搬，<br>內容你自己就能改。</h2>
-    <p>加 LINE 告訴我們你的網站網址，我們回覆你能搬哪些、適合哪個方案。</p>
+    <p>填表留下你的網站網址，我們看過後告訴你能搬哪些、適合哪個方案。</p>
     <div class="row">
       <span class="slots" data-slots><span class="dot" aria-hidden="true"></span><span data-slots-text>每月限額 10 家</span></span>
-      <a class="btn btn-line" data-line href="#contact">加 LINE 詢問</a>
+      <div class="cta-pair">
+        <a class="btn btn-primary" href="https://go.ai-cms.cc/w/book?utm_source=ai-cms&amp;utm_medium=web-service">預約本月名額</a>
+        <a class="btn btn-line ghost" data-line href="#contact">先用 LINE 問問題</a>
+      </div>
+      <p class="flow-note">流程：填表（現有網址、聯絡人、需要的服務）→ 我們看過網站後用 LINE 或電話聯絡你 → 確認後才佔用名額。</p>
       <p class="line-note" data-line-note hidden></p>
     </div>
   </div>
